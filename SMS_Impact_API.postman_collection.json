@@ -1,0 +1,372 @@
+{
+  "info": {
+    "_postman_id": "sms-impact-api",
+    "name": "SMS Impact API - Complete",
+    "description": "API for submitting and retrieving SMS impact data from facilities",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "SMS Impact - Create/Update",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "8c523c520a9a9e9b8db11c2c6312ce6634452f6666eb1f682490af0857c3e387",
+            "type": "text",
+            "description": "Facility API key for authentication"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pepfar_id\": \"PEPFAR-ASK-00001\",\n  \"facility_datim_code\": \"wp753KYAdno\",\n  \"last_sms_sent_date\": \"2026-10-21T14:30:00\",\n  \"last_visit_date\": \"2026-10-15T09:00:00\",\n  \"remarks\": \"Patient responded to appointment reminder SMS\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms-impact.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms-impact.php"
+          ]
+        },
+        "description": "Create new or update existing SMS impact record"
+      }
+    },
+    {
+      "name": "SMS Impact - Create (Minimal)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "8c523c520a9a9e9b8db11c2c6312ce6634452f6666eb1f682490af0857c3e387",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pepfar_id\": \"PEPFAR-ASK-00002\",\n  \"facility_datim_code\": \"wp753KYAdno\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms-impact.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms-impact.php"
+          ]
+        },
+        "description": "Create record with only required fields"
+      }
+    },
+    {
+      "name": "SMS Impact - Batch Submit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "8c523c520a9a9e9b8db11c2c6312ce6634452f6666eb1f682490af0857c3e387",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pepfar_id\": \"BATCH-SYNC-001\",\n  \"facility_datim_code\": \"wp753KYAdno\",\n  \"last_sms_sent_date\": \"2026-10-21T10:00:00\",\n  \"last_visit_date\": \"2026-10-19T15:00:00\",\n  \"remarks\": \"Batch sync from OpenMRS\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms-impact.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms-impact.php"
+          ]
+        },
+        "description": "Example for batch submission - repeat for each patient"
+      }
+    },
+    {
+      "name": "SMS Impact - Update Only Dates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "8c523c520a9a9e9b8db11c2c6312ce6634452f6666eb1f682490af0857c3e387",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pepfar_id\": \"PEPFAR-ASK-00001\",\n  \"facility_datim_code\": \"wp753KYAdno\",\n  \"last_visit_date\": \"2026-10-21T14:00:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms-impact.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms-impact.php"
+          ]
+        },
+        "description": "Update existing record with only date fields"
+      }
+    },
+    {
+      "name": "SMS Impact - Patient Visit Update",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "8c523c520a9a9e9b8db11c2c6312ce6634452f6666eb1f682490af0857c3e387",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pepfar_id\": \"PEPFAR-ASK-00001\",\n  \"facility_datim_code\": \"wp753KYAdno\",\n  \"last_visit_date\": \"2026-10-21T14:00:00\",\n  \"remarks\": \"Patient attended appointment - CONFIRMED\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms-impact.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms-impact.php"
+          ]
+        },
+        "description": "Update record when patient visits clinic"
+      }
+    },
+    {
+      "name": "SMS Impact - Get Records",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/get-sms-impact.php?page=1&limit=50",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "get-sms-impact.php"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "description": "Get SMS impact records (requires browser session)"
+      }
+    },
+    {
+      "name": "SMS Impact - Filter by Facility",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/get-sms-impact.php?facility_datim_code=wp753KYAdno&page=1&limit=50",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "get-sms-impact.php"
+          ],
+          "query": [
+            {
+              "key": "facility_datim_code",
+              "value": "wp753KYAdno"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "description": "Get records filtered by facility DATIM code"
+      }
+    },
+    {
+      "name": "SMS Impact - Search Records",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/get-sms-impact.php?search=PEPFAR&page=1&limit=50",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "get-sms-impact.php"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "PEPFAR"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "description": "Search records by PEPFAR ID or remarks"
+      }
+    },
+    {
+      "name": "SMS Impact - Error Test Missing API Key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pepfar_id\": \"TEST-001\",\n  \"facility_datim_code\": \"wp753KYAdno\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms-impact.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms-impact.php"
+          ]
+        },
+        "description": "Test error response when API key is missing (should return 401)"
+      }
+    },
+    {
+      "name": "SMS Impact - Error Test Invalid API Key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "invalid-api-key-12345",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pepfar_id\": \"TEST-001\",\n  \"facility_datim_code\": \"wp753KYAdno\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms-impact.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms-impact.php"
+          ]
+        },
+        "description": "Test error response with invalid API key (should return 401)"
+      }
+    }
+  ]
+}

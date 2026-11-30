@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "SMS Report External API",
+    "description": "API for updating SMS messages and patient retention tracking",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Update Single Patient Appointment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic ZmFjaWxpdHl1c2VyOkBASmFjaWxpdHlTTVMyMg==",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"update_appointment\",\n  \"mobile_number\": \"0780123456\",\n  \"last_appointment_attended\": \"2026-10-14\",\n  \"facility_datim_code\": \"XXXXXXHWMZA\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/external-update.php",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "external-update.php"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Bulk Update Multiple Appointments",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic ZmFjaWxpdHl1c2VyOkBASmFjaWxpdHlTTVMyMg==",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"bulk_update_appointments\",\n  \"records\": [\n    {\n      \"mobile_number\": \"0780123456\",\n      \"last_appointment_attended\": \"2026-10-14\",\n      \"facility_datim_code\": \"XXXXXXHWMZA\"\n    },\n    {\n      \"mobile_number\": \"0780654321\",\n      \"last_appointment_attended\": \"2026-10-12\",\n      \"facility_datim_code\": \"YYYYYHWMZA\"\n    },\n    {\n      \"mobile_number\": \"0780987654\",\n      \"last_appointment_attended\": \"2026-10-10\",\n      \"facility_datim_code\": \"XXXXZFWMZA\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/external-update.php",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "external-update.php"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get SMS Messages for Patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic ZmFjaWxpdHl1c2VyOkBASmFjaWxpdHlTTVMyMg==",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"get_sms_messages\",\n  \"mobile_number\": \"0780123456\",\n  \"facility_datim_code\": \"XXXXXXHWMZA\",\n  \"limit\": 50\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/external-update.php",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "external-update.php"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Get Patient Retention Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic ZmFjaWxpdHl1c2VyOkBASmFjaWxpdHlTTVMyMg==",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"get_retention_data\",\n  \"facility_datim_code\": \"XXXXXXHWMZA\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/external-update.php",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "external-update.php"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Test Authentication - Get All Retention Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic ZmFjaWxpdHl1c2VyOkBASmFjaWxpdHlTTVMyMg==",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"get_retention_data\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/external-update.php",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "external-update.php"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

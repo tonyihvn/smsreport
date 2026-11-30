@@ -1,0 +1,250 @@
+{
+  "info": {
+    "_postman_id": "sms-report-simplified",
+    "name": "SMS Report - Simplified API",
+    "description": "API for submitting SMS messages from OpenMRS facilities",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Send Single Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "221e8a3cd69a09a559a057c3d2f6ab3e6406bc185bc595a53e2ff7e3884c97f5",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message_id_pk\": \"postman_001_{{$timestamp}}\",\n  \"facility_datim_code\": \"NG2330KD\",\n  \"message_body\": \"Reminder: Your clinic appointment is tomorrow at 10:00 AM\",\n  \"date_sent\": \"2026-10-16 14:30:00\",\n  \"phone_number\": \"+2347067973091\",\n  \"pepfar_id\": \"PEPFAR123\",\n  \"patient_id\": \"PT001\",\n  \"gateway_id\": \"SMSLive247\",\n  \"message_id\": \"msg_gateway_001\",\n  \"delivery_status\": \"delivered\",\n  \"remarks\": \"Message delivered successfully\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Minimal Message (Required Fields Only)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "221e8a3cd69a09a559a057c3d2f6ab3e6406bc185bc595a53e2ff7e3884c97f5",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message_id_pk\": \"min_msg_{{$timestamp}}\",\n  \"facility_datim_code\": \"NG2330KD\",\n  \"message_body\": \"Test message with minimal fields\",\n  \"date_sent\": \"2026-10-16 14:30:00\",\n  \"phone_number\": \"+2347000000001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Test - Missing API Key (Should Fail)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message_id_pk\": \"test_no_key_{{$timestamp}}\",\n  \"facility_datim_code\": \"NG2330KD\",\n  \"message_body\": \"Test without API key\",\n  \"date_sent\": \"2026-10-16 14:30:00\",\n  \"phone_number\": \"+2347000000001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Test - Invalid API Key (Should Fail)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "invalid_key_12345",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message_id_pk\": \"test_bad_key_{{$timestamp}}\",\n  \"facility_datim_code\": \"NG2330KD\",\n  \"message_body\": \"Test with invalid key\",\n  \"date_sent\": \"2026-10-16 14:30:00\",\n  \"phone_number\": \"+2347000000001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Test - Facility Mismatch (Should Fail)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "221e8a3cd69a09a559a057c3d2f6ab3e6406bc185bc595a53e2ff7e3884c97f5",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message_id_pk\": \"test_mismatch_{{$timestamp}}\",\n  \"facility_datim_code\": \"NG2330KE\",\n  \"message_body\": \"Test with wrong facility\",\n  \"date_sent\": \"2026-10-16 14:30:00\",\n  \"phone_number\": \"+2347000000001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Facility 2 - Azriel Hospital",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "93f5584d8a9a416903150f2d27396a20e119d54cb714a80c46157d5606eb40a5",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message_id_pk\": \"azriel_{{$timestamp}}\",\n  \"facility_datim_code\": \"NG2330KE\",\n  \"message_body\": \"Message from Azriel Hospital\",\n  \"date_sent\": \"2026-10-16 14:30:00\",\n  \"phone_number\": \"+2347000000002\",\n  \"patient_id\": \"PT002\",\n  \"delivery_status\": \"delivered\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. Facility 3 - Bethel Clinic",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "5acb8cff3fc57743cb5a59e7809aeddbde2cccd4613940150a3b87476f9e9a15",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message_id_pk\": \"bethel_{{$timestamp}}\",\n  \"facility_datim_code\": \"NG2330KF\",\n  \"message_body\": \"Message from Bethel Clinic\",\n  \"date_sent\": \"2026-10-16 14:30:00\",\n  \"phone_number\": \"+2347000000003\",\n  \"patient_id\": \"PT003\",\n  \"delivery_status\": \"delivered\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/receive-sms.php",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "receive-sms.php"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
